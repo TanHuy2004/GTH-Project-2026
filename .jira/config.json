@@ -1,0 +1,193 @@
+{
+  "jira": {
+    "project": {
+      "key": "GTH",
+      "name": "Green Tech Hub",
+      "type": "Scrum Software Project"
+    },
+    "workflow": {
+      "states": ["To Do", "In Progress", "Code Review", "Testing", "Done"],
+      "transitions": {
+        "start": ["To Do", "In Progress"],
+        "review": ["In Progress", "Code Review"],
+        "test": ["Code Review", "Testing"],
+        "done": ["Testing", "Done"]
+      }
+    },
+    "issueTypes": {
+      "Epic": {
+        "icon": "📋",
+        "color": "#6554C0"
+      },
+      "Story": {
+        "icon": "📖",
+        "color": "#36B37E"
+      },
+      "Task": {
+        "icon": "✅",
+        "color": "#42526E"
+      },
+      "Bug": {
+        "icon": "🐛",
+        "color": "#FF5630"
+      },
+      "Sub-task": {
+        "icon": "🔧",
+        "color": "#42526E"
+      }
+    },
+    "priorities": {
+      "Highest": "🔴",
+      "High": "🟠",
+      "Medium": "🟡",
+      "Low": "🟢",
+      "Lowest": "⚪"
+    }
+  },
+  "git": {
+    "branchPattern": "feature/{issueId}-{description}",
+    "commitPattern": "{issueId}: {message}",
+    "prPattern": "[{issueId}] {title}"
+  },
+  "epics": [
+    {
+      "id": "GTH-EPIC-1",
+      "name": "Foundation & Infrastructure",
+      "description": "Thiết lập môi trường phát triển và cấu trúc Git"
+    },
+    {
+      "id": "GTH-EPIC-2",
+      "name": "Web Interface (Frontend)",
+      "description": "Xây dựng giao diện Landing Page quảng bá dự án"
+    },
+    {
+      "id": "GTH-EPIC-3",
+      "name": "Source Control Management",
+      "description": "Quản lý phiên bản và đồng bộ mã nguồn lên Cloud"
+    },
+    {
+      "id": "GTH-EPIC-4",
+      "name": "Quality Assurance",
+      "description": "Kiểm thử giao diện và quản lý lỗi phát sinh"
+    }
+  ],
+  "issues": {
+    "GTH-1": {
+      "type": "Task",
+      "summary": "Initialize Git repository",
+      "epic": "GTH-EPIC-1",
+      "status": "Done",
+      "priority": "High"
+    },
+    "GTH-2": {
+      "type": "Task",
+      "summary": "Create .gitignore file",
+      "epic": "GTH-EPIC-1",
+      "status": "Done",
+      "priority": "High"
+    },
+    "GTH-3": {
+      "type": "Task",
+      "summary": "Setup GitHub remote repository",
+      "epic": "GTH-EPIC-3",
+      "status": "Done",
+      "priority": "High"
+    },
+    "GTH-4": {
+      "type": "Story",
+      "summary": "View green technology solutions on landing page",
+      "epic": "GTH-EPIC-2",
+      "status": "Done",
+      "priority": "High",
+      "storyPoints": 5
+    },
+    "GTH-5": {
+      "type": "Story",
+      "summary": "Submit contact information for partnership inquiry",
+      "epic": "GTH-EPIC-2",
+      "status": "Done",
+      "priority": "High",
+      "storyPoints": 3
+    },
+    "GTH-6": {
+      "type": "Story",
+      "summary": "Responsive design on mobile devices",
+      "epic": "GTH-EPIC-2",
+      "status": "Done",
+      "priority": "Medium",
+      "storyPoints": 5
+    },
+    "GTH-7": {
+      "type": "Story",
+      "summary": "Smooth scroll navigation",
+      "epic": "GTH-EPIC-2",
+      "status": "Done",
+      "priority": "Medium",
+      "storyPoints": 2
+    },
+    "GTH-8": {
+      "type": "Task",
+      "summary": "Create feature branches workflow",
+      "epic": "GTH-EPIC-3",
+      "status": "Done",
+      "priority": "High"
+    },
+    "GTH-9": {
+      "type": "Task",
+      "summary": "Configure commit message rules with Jira IDs",
+      "epic": "GTH-EPIC-3",
+      "status": "Done",
+      "priority": "High"
+    },
+    "GTH-10": {
+      "type": "Task",
+      "summary": "Setup Pull Request workflow",
+      "epic": "GTH-EPIC-3",
+      "status": "Done",
+      "priority": "Medium"
+    },
+    "GTH-11": {
+      "type": "Task",
+      "summary": "Cross-device testing (Mobile, Tablet, Desktop)",
+      "epic": "GTH-EPIC-4",
+      "status": "In Progress",
+      "priority": "High"
+    },
+    "GTH-12": {
+      "type": "Bug",
+      "summary": "Vietnamese character encoding in Contact Form",
+      "epic": "GTH-EPIC-4",
+      "status": "Done",
+      "priority": "High",
+      "linkedIssues": ["GTH-5"]
+    },
+    "GTH-13": {
+      "type": "Task",
+      "summary": "Cross-browser testing (Chrome, Firefox, Safari, Edge)",
+      "epic": "GTH-EPIC-4",
+      "status": "To Do",
+      "priority": "Medium"
+    },
+    "GTH-14": {
+      "type": "Task",
+      "summary": "Performance optimization (lazy load, minify)",
+      "epic": "GTH-EPIC-2",
+      "status": "To Do",
+      "priority": "Low"
+    },
+    "GTH-15": {
+      "type": "Task",
+      "summary": "Add Google Analytics tracking",
+      "epic": "GTH-EPIC-2",
+      "status": "To Do",
+      "priority": "Low"
+    },
+    "GTH-16": {
+      "type": "Sub-task",
+      "summary": "Create website favicon",
+      "epic": "GTH-EPIC-2",
+      "status": "To Do",
+      "priority": "Low"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  // Jira Integration Settings
+  "jira.enabled": true,
+  "jira.workspace": {
+    "url": "https://your-domain.atlassian.net",
+    "projectKey": "GTH"
+  },
+
+  // Git Integration with Jira
+  "git.enableSmartCommit": true,
+  "git.postCommitCommand": "none",
+
+  // Atlassian VS Code Extension Settings
+  "atlassian.jira.url": "https://your-domain.atlassian.net",
+  "atlassian.jira.defaultProjectKey": "GTH",
+
+  // Issue Tracker Integration
+  "issues.tracker.url": "https://your-domain.atlassian.net/browse",
+
+  // Commit Message Template
+  "git.commitMessageTemplate": "${issueId}: ${commitMessage}",
+
+  // Branch Naming Convention
+  "git.branchNamingConvention": "feature/${issueId}-${description}",
+
+  // Pull Request Template
+  "github.pullRequestTemplate": "## ${issueId}: ${title}\n\n### Summary\n${description}\n\n### Tasks\n- [ ] Task 1\n- [ ] Task 2\n\n### Test Plan\n- [ ] Test on mobile\n- [ ] Test on desktop\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+
+  // File Associations
+  "files.associations": {
+    "*.jira": "json",
+    "JIRA_*": "markdown"
+  },
+
+  // Markdown Preview
+  "markdown.preview.fontFamily": "Segoe UI, sans-serif",
+  "markdown.preview.fontSize": 16
+}
