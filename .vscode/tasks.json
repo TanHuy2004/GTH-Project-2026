@@ -1,0 +1,94 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Jira: Start Work on Issue",
+      "type": "shell",
+      "command": "git",
+      "args": [
+        "checkout",
+        "-b",
+        "feature/${input:issueId}-${input:description}"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Jira: Commit with Issue ID",
+      "type": "shell",
+      "command": "git",
+      "args": [
+        "commit",
+        "-m",
+        "${input:issueId}: ${input:message}"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Jira: Push Feature Branch",
+      "type": "shell",
+      "command": "git",
+      "args": [
+        "push",
+        "-u",
+        "origin",
+        "${input:branchName}"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Jira: Create Pull Request",
+      "type": "shell",
+      "command": "gh",
+      "args": [
+        "pr",
+        "create",
+        "--title",
+        "${input:issueId}: ${input:title}",
+        "--base",
+        "main"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Git: View Status",
+      "type": "shell",
+      "command": "git",
+      "args": ["status"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Git: View Commit History",
+      "type": "shell",
+      "command": "git",
+      "args": ["log", "--oneline", "-10"],
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "issueId",
+      "type": "promptString",
+      "description": "Enter Jira Issue ID (e.g., GTH-1)"
+    },
+    {
+      "id": "description",
+      "type": "promptString",
+      "description": "Enter short description (kebab-case)"
+    },
+    {
+      "id": "message",
+      "type": "promptString",
+      "description": "Enter commit message"
+    },
+    {
+      "id": "branchName",
+      "type": "promptString",
+      "description": "Enter branch name"
+    },
+    {
+      "id": "title",
+      "type": "promptString",
+      "description": "Enter PR title"
+    }
+  ]
+}
